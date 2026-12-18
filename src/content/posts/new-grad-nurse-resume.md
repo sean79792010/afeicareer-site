@@ -187,4 +187,4 @@ faq:
 
 *如果你的自傳卡在某一段寫不下去，歡迎加我的官方 LINE 聊聊：[https://lin.ee/vZ1OTcL](https://lin.ee/vZ1OTcL)*
 
-*想看更完整的履歷改造技巧（撰寫原則、對靶四步驟、錯誤版 vs 優化版對照）：[護理師履歷怎麼寫？讓人資第一眼就想約你面試](/posts/nursing-resume-writing-guide)*
+*想看更完整的履歷改造技巧（撰寫原則、對靶四步驟、錯誤版 vs 優化版對照）：[護理師履歷怎麼寫？讓人資第一眼就想約你面試](/posts/nursing-resume-writing-guide/)*

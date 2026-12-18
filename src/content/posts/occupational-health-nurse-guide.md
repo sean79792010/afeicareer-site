@@ -203,7 +203,7 @@ sources:
 
 如果你看完覺得方向對了，可以接著看這兩篇：
 
-- 想知道護理還有哪些正常班的選擇：[護理師轉職地圖：40+ 種正常班／不輪班出路完整對照](/posts/nursing-normal-shift-career-map)
-- 想知道履歷怎麼寫：[只有臨床經驗，職護履歷怎麼寫？](/posts/occupational-health-nurse-resume)
+- 想知道護理還有哪些正常班的選擇：[護理師轉職地圖：40+ 種正常班／不輪班出路完整對照](/posts/nursing-normal-shift-career-map/)
+- 想知道履歷怎麼寫：[只有臨床經驗，職護履歷怎麼寫？](/posts/occupational-health-nurse-resume/)
 
 我自己走過這條路，也陪過不少護理師找正常班的方向。如果你正在考慮、卻不確定自己適不適合，或不知道從哪一步開始，歡迎來找我聊聊，我陪你把方向理清楚。
