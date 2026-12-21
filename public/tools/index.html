@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#38352E">
+<meta name="robots" content="noindex">
+<title>測驗與小工具｜霏霏</title>
+<meta name="description" content="霏霏整理的測驗與小工具：護理師轉職方向測驗、換工作條件排序。">
+<style>
+  :root{
+    --ground:#F1EDE4; --paper:#FCFAF5; --ink:#38352E; --muted:#665F53;
+    --sage:#7E9078; --sage-deep:#5C6E56; --sage-tint:#E9EFE4; --line:#E4DECF;
+    --shadow:0 1px 2px rgba(70,64,50,.06),0 8px 24px rgba(70,64,50,.07);
+    --ease-out:cubic-bezier(.2,.7,.2,1);
+    --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;
+    --serif:"Songti TC","Noto Serif TC","Source Han Serif TC",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;overflow-x:clip}
+  body{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;padding:0 16px 48px}
+  .wrap{max-width:560px;margin:0 auto}
+  header{text-align:center;padding:28px 0 4px}
+  h1{font-family:var(--serif);font-size:26px;font-weight:600;margin:0 0 6px}
+  header p{color:var(--muted);font-size:16px;margin:0}
+  .tool{display:block;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px;margin-top:18px;color:var(--ink);text-decoration:none;transition:border-color .15s var(--ease-out),transform .15s var(--ease-out)}
+  .tool:hover{border-color:var(--sage)}
+  .tool:active{transform:translateY(1px)}
+  .tool:focus-visible{outline:2px solid var(--sage-deep);outline-offset:3px}
+  .who{display:inline-block;font-size:13px;font-weight:700;color:var(--sage-deep);background:var(--sage-tint);border-radius:999px;padding:3px 10px}
+  .tool h2{font-family:var(--serif);font-size:21px;font-weight:600;margin:10px 0 4px;line-height:1.4}
+  .tool p{margin:0;font-size:16px;color:var(--muted)}
+  .go{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:15px;color:var(--muted)}
+  .go b{color:var(--sage-deep);font-size:16px}
+  .foot{color:var(--muted);font-size:16px;text-align:center;margin-top:28px;line-height:1.7}
+  .foot a{color:var(--sage-deep);font-weight:600}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>測驗與小工具</h1>
+    <p>卡住的時候，先用這幾個幫自己整理一下</p>
+  </header>
+
+  <a class="tool" href="/quiz/">
+    <span class="who">給護理師</span>
+    <h2>除了臨床，你其實還能走哪條路？</h2>
+    <p>回答幾題你現在的狀態和偏好，收斂出 2～3 個可能適合你的正常班方向。</p>
+    <div class="go"><span>約 2 分鐘</span><b>開始測驗 →</b></div>
+  </a>
+
+  <a class="tool" href="/tools/rank/">
+    <span class="who">給想換工作的人</span>
+    <h2>錢多事少離家近，只能挑兩個？</h2>
+    <p>兩兩比一比，排出你換工作條件的第一名。手上有職缺的話，還能用決策平衡單比較。</p>
+    <div class="go"><span>3～15 題，看你選幾個條件</span><b>開始排序 →</b></div>
+  </a>
+
+  <p class="foot">做完還是不知道下一步？<br><a href="https://lin.ee/vZ1OTcL" target="_blank" rel="noopener">加 LINE 預約免費線上諮詢</a></p>
+</div>
+</body>
+</html>

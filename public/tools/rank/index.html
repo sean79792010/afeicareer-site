@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#38352E">
+<meta name="robots" content="noindex">
+<title>換工作條件排序｜霏霏</title>
+<meta name="description" content="錢多事少離家近，只能挑兩個？兩兩比一比，排出你換工作條件的第一名，再用決策平衡單比較手上的職缺。">
+<style>
+  :root{
+    --ground:#F1EDE4; --paper:#FCFAF5; --ink:#38352E; --muted:#665F53;
+    --sage:#7E9078; --sage-deep:#5C6E56; --sage-tint:#E9EFE4;
+    --rose-tint:#F3E9E4; --rose-deep:#94574A; --line:#E4DECF;
+    --shadow:0 1px 2px rgba(70,64,50,.06),0 8px 24px rgba(70,64,50,.07);
+    --ease-out:cubic-bezier(.2,.7,.2,1);
+    --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;
+    --serif:"Songti TC","Noto Serif TC","Source Han Serif TC",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;overflow-x:clip}
+  body{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;padding:0 16px 48px}
+  .wrap{max-width:560px;margin:0 auto}
+  header{text-align:center;padding:28px 0 8px}
+  .kicker{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--sage-deep)}
+  h1{font-family:var(--serif);font-size:26px;font-weight:600;margin:6px 0;text-wrap:balance}
+  header p{color:var(--muted);font-size:16px;margin:0}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px 20px;margin-top:18px}
+  .step{font-size:13px;font-weight:700;letter-spacing:1.5px;color:var(--sage-deep)}
+  .q{font-family:var(--serif);font-size:21px;font-weight:600;margin:6px 0;text-wrap:balance;line-height:1.45}
+  .hint{font-size:16px;color:var(--muted);margin:0 0 14px}
+  button{font-family:inherit;touch-action:manipulation}
+  .chip,.small,.btn,.seg button,.back,.pick{min-height:44px}
+  .btn,.small{white-space:nowrap}
+  :focus-visible{outline:2px solid var(--sage-deep);outline-offset:2px}
+  h2[tabindex]:focus{outline:none}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 15px;font-size:16px;color:var(--ink);cursor:pointer;transition:background .14s var(--ease-out),border-color .14s var(--ease-out)}
+  .chip:hover{border-color:var(--sage)}
+  .chip:active,.seg button:active,.small:active{background:var(--sage-tint)}
+  .chip[aria-pressed="true"]{border-color:var(--sage);background:var(--sage-tint);font-weight:600}
+  .add{display:flex;gap:8px;margin-top:14px}
+  input[type=text]{flex:1;min-width:0;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:16px;background:#fff;color:var(--ink)}
+  .small{background:none;border:1.5px solid var(--sage);color:var(--sage-deep);border-radius:10px;padding:8px 14px;font-size:15px;font-weight:600;cursor:pointer}
+  .btn{display:inline-block;background:var(--sage-deep);color:#fff;text-decoration:none;border:none;border-radius:11px;padding:12px 22px;font-weight:700;font-size:16px;box-shadow:var(--shadow);cursor:pointer}
+  .btn:hover{background:var(--ink)}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost:hover{background:var(--sage-tint)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .btn.ghost{background:none;color:var(--sage-deep);border:1.5px solid var(--sage);box-shadow:none}
+  .row{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+  .count{font-size:14px;color:var(--muted)}
+  .msg{font-size:14px;color:var(--rose-deep);min-height:1.4em;margin:8px 0 0}
+
+  /* 兩兩比較：兩張紙條 */
+  .bar{height:7px;background:var(--sage-tint);border-radius:999px;overflow:hidden;margin:12px 0 4px}
+  .bar > i{display:block;height:100%;background:var(--sage);border-radius:999px;transition:transform .3s var(--ease-out)}
+  .pcount{font-size:13px;color:var(--muted);text-align:right}
+  .vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:14px}
+  .slip{min-height:120px;background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:18px 12px;font-family:var(--serif);font-size:20px;font-weight:600;color:var(--ink);cursor:pointer;box-shadow:0 2px 0 var(--line),var(--shadow);transition:transform .15s var(--ease-out),border-color .15s var(--ease-out),background .15s var(--ease-out);text-wrap:balance}
+  .slip.l{transform:rotate(-1.6deg)}
+  .slip.r{transform:rotate(1.4deg)}
+  .slip:hover,.slip:active{transform:rotate(0) translateY(-2px);border-color:var(--sage);background:var(--sage-tint)}
+  .or{color:var(--muted);font-size:14px}
+  @media(max-width:360px){.slip{font-size:17px;padding:16px 8px}.vs{gap:6px}}
+  .tie{font-size:14px;color:var(--muted);margin-left:auto;white-space:nowrap}
+  .back{background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;padding:16px 0 0}
+
+  ol.rank{list-style:none;padding:0;margin:14px 0 0;counter-reset:r}
+  ol.rank li{counter-increment:r;display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;margin-top:8px;font-size:17px}
+  ol.rank li::before{content:counter(r);display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:var(--sage-tint);color:var(--sage-deep);font-weight:700;font-size:14px;flex:none}
+  ol.rank li:first-child{border-color:var(--sage);font-weight:700}
+  ol.rank li:first-child::before{background:var(--sage-deep);color:#fff}
+  .note{background:var(--rose-tint);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:16px;line-height:1.7}
+
+  .job{border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:14px;margin-top:12px}
+  .job input{width:100%;margin-bottom:8px}
+  .crow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed var(--line);font-size:16px}
+  .crow{flex-wrap:wrap}
+  .crow span{flex:1;min-width:6em}
+  .seg{display:flex;border:1.5px solid var(--line);border-radius:9px;overflow:hidden;flex:none}
+  .seg button{background:#fff;border:none;padding:7px 9px;font-size:14px;color:var(--muted);cursor:pointer}
+  .seg button+button{border-left:1px solid var(--line)}
+  .seg button[aria-pressed="true"]{background:var(--sage-deep);color:#fff;font-weight:700}
+  .res{border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:10px;background:#fff}
+  .res.top{border-color:var(--sage)}
+  .res h3{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between;gap:10px}
+  .meter{height:8px;background:var(--sage-tint);border-radius:999px;overflow:hidden}
+  .meter > i{display:block;height:100%;background:var(--sage)}
+  .warn{color:var(--rose-deep);font-size:15px;margin:10px 0 0}
+
+  .next{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+  .next h3{font-family:var(--serif);font-size:18px;font-weight:600;margin:0 0 10px}
+  .pick{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;margin-top:8px;color:var(--ink);text-decoration:none;cursor:pointer;font-size:16px;line-height:1.5;transition:border-color .14s var(--ease-out),background .14s var(--ease-out)}
+  .pick b{display:block;font-size:16.5px}
+  .pick span{display:block;font-size:14.5px;color:var(--muted);margin-top:2px}
+  .pick:hover{border-color:var(--sage);background:var(--sage-tint)}
+  .pick:active{transform:translateY(1px)}
+  .pick.main{background:var(--sage-deep);border-color:var(--sage-deep);color:#fff}
+  .pick.main span{color:#EEF2EA}
+  .pick.main:hover{background:var(--ink);border-color:var(--ink)}
+  .foot{color:var(--muted);font-size:16px;text-align:center;margin-top:26px;line-height:1.7}
+  @media(max-width:360px){.row .btn{width:100%}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}.slip.l,.slip.r{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">換工作條件排序</div>
+    <h1>錢多事少離家近，只能挑兩個？</h1>
+    <p>兩兩比一比，排出你換工作條件的第一名</p>
+  </header>
+  <main class="card" id="card"></main>
+  <p class="foot">這是幫你整理順序的小工具，不是標準答案。<br>你填的內容只留在這支手機上，不會上傳。<br>霏霏｜護理師兼生涯諮詢師</p>
+</div>
+<script>
+(function(){
+  var LINE="https://lin.ee/vZ1OTcL";
+  var PRESET=["薪水","通勤距離","加班多寡","上班時間／班別","主管與同事","好不好請假","工作穩定","能學到東西","工作內容有興趣","可以遠端"];
+  var MIN=3, MAX=6;
+  var card=document.getElementById("card");
+  var pool=PRESET.slice(), chosen=[], pairs=[], answers=[], order=[], jobs=[], wins=[], draft="";
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function top(){window.scrollTo(0,0); var h=card.querySelector('h2'); if(h){h.setAttribute('tabindex','-1'); h.focus({preventScroll:true});}}
+
+  /* 第一步：選條件 */
+  function stepPick(msg){
+    var h='<div class="step">第一步</div><h2 class="q">找下一份工作，你在意哪些條件？</h2>'+
+      '<p class="hint">挑 '+MIN+'～'+MAX+' 個，清單上沒有的可以自己加</p><div class="chips">';
+    pool.forEach(function(c,i){
+      h+='<button class="chip" data-i="'+i+'" aria-pressed="'+(chosen.indexOf(c)>-1)+'">'+esc(c)+'</button>';
+    });
+    h+='</div><div class="add"><input type="text" id="own" maxlength="12" placeholder="自己加一個條件" aria-label="自己加一個條件" value="'+esc(draft)+'"><button class="small" id="addb">加入</button></div>'+
+      '<p class="msg">'+(msg||'')+'</p>'+
+      '<div class="row"><span class="count">已選 '+chosen.length+' 個</span>'+
+      '<button class="btn" id="go"'+(chosen.length<MIN?' disabled':'')+'>開始比較'+(chosen.length>=MIN?'（共 '+(chosen.length*(chosen.length-1)/2)+' 題）':'')+'</button></div>';
+    card.innerHTML=h;
+    card.querySelectorAll(".chip").forEach(function(b){
+      b.onclick=function(){
+        var c=pool[+b.dataset.i], k=chosen.indexOf(c);
+        if(k>-1){ chosen.splice(k,1); stepPick(); }
+        else if(chosen.length<MAX){ chosen.push(c); stepPick(); }
+        else stepPick("最多選 "+MAX+" 個，先取消一個再選。");
+      };
+    });
+    var own=document.getElementById("own");
+    own.oninput=function(){ draft=own.value; };
+    function addOwn(){
+      var v=own.value.trim(); if(!v){ own.focus(); return; } draft="";
+      if(pool.indexOf(v)<0) pool.push(v);
+      if(chosen.indexOf(v)>-1) return stepPick();
+      if(chosen.length<MAX){ chosen.push(v); stepPick(); }
+      else stepPick("最多選 "+MAX+" 個，先取消一個再加。");
+    }
+    document.getElementById("addb").onclick=addOwn;
+    own.onkeydown=function(e){ if(e.key==="Enter") addOwn(); };
+    document.getElementById("go").onclick=function(){
+      pairs=[]; answers=[]; jobs=[];
+      for(var a=0;a<chosen.length;a++) for(var b=a+1;b<chosen.length;b++) pairs.push(Math.random()<.5?[a,b]:[b,a]);
+      for(var i=pairs.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=pairs[i]; pairs[i]=pairs[j]; pairs[j]=t; }
+      stepCompare(); top();
+    };
+  }
+
+  /* 第二步：兩兩比較 */
+  function stepCompare(){
+    var n=answers.length;
+    if(n>=pairs.length){ computeOrder(); stepResult(); return; }
+    var p=pairs[n];
+    card.innerHTML='<div class="step">第二步</div><h2 class="q">如果只能留一個，你留哪個？</h2>'+
+      '<div class="bar"><i style="width:'+(n/pairs.length*100)+'%"></i></div><div class="pcount">第 '+(n+1)+' 題，共 '+pairs.length+' 題</div>'+
+      '<div class="vs"><button class="slip l" data-w="'+p[0]+'">'+esc(chosen[p[0]])+'</button><span class="or">還是</span>'+
+      '<button class="slip r" data-w="'+p[1]+'">'+esc(chosen[p[1]])+'</button></div>'+
+      '<button class="back" id="back">← '+(n?'上一題':'回去改條件')+'</button>';
+    card.querySelectorAll(".slip").forEach(function(b){ b.onclick=function(){ answers.push(+b.dataset.w); stepCompare(); }; });
+    document.getElementById("back").onclick=function(){ if(n){ answers.pop(); stepCompare(); } else stepPick(); };
+  }
+
+  function computeOrder(){
+    wins=chosen.map(function(){return 0;}); var beat={};
+    pairs.forEach(function(p,i){ var w=answers[i], l=(w===p[0]?p[1]:p[0]); wins[w]++; beat[w+">"+l]=1; });
+    order=chosen.map(function(_,i){return i;}).sort(function(a,b){
+      if(wins[b]!==wins[a]) return wins[b]-wins[a];
+      if(beat[a+">"+b]) return -1; if(beat[b+">"+a]) return 1; return a-b;
+    });
+  }
+
+  /* 排序結果 */
+  function stepResult(){
+    var h='<div class="step">你的排序</div><h2 class="q">這是你現在的順序</h2><ol class="rank">';
+    var tied=false;
+    order.forEach(function(i,r){ var t=r>0&&wins[order[r-1]]===wins[i]; if(t) tied=true; h+='<li>'+esc(chosen[i])+(t?'<span class="tie">跟上一名難分高下</span>':'')+'</li>'; });
+    h+='</ol>'+(tied?'<p class="hint" style="margin:10px 0 0">標「難分高下」的，代表你的答案在這幾個之間繞了一圈。這種很難取捨的地方，最值得停下來多想想。</p>':'')+'<div class="note">看著第一名「'+esc(chosen[order[0]])+'」，問自己一句：<b>我為什麼這麼在意它？</b><br>'+
+      '答案可能跟你寫下的字不太一樣，往下多問一層，才會碰到你在找的東西。</div>'+
+      '<div class="row"><button class="btn ghost" id="redo">重新比一次</button><button class="btn" id="tojobs">我手上有職缺，幫我比較</button></div>'+
+      cta();
+    card.innerHTML=h;
+    document.getElementById("redo").onclick=function(){ answers=[]; stepCompare(); top(); };
+    document.getElementById("tojobs").onclick=function(){ if(!jobs.length) jobs=[newJob(),newJob()]; stepJobs(); top(); };
+    bindAgain(); top();
+  }
+
+  /* 第三步：決策平衡單 */
+  function newJob(){ return {name:"",s:chosen.map(function(){return null;})}; }
+  var LV=[["符合",2],["部分",1],["不確定",1],["不符",0]];
+  function stepJobs(){
+    var h='<div class="step">第三步・決策平衡單</div><h2 class="q">每個職缺，條件做到多少？</h2>'+
+      '<p class="hint">條件照你的排序列出來，排越前面，分數算越重。職缺上沒寫的，先選「不確定」</p>';
+    jobs.forEach(function(j,ji){
+      h+='<div class="job"><input type="text" data-j="'+ji+'" class="jn" maxlength="16" placeholder="職缺 '+(ji+1)+' 的名稱" aria-label="職缺 '+(ji+1)+' 的名稱" value="'+esc(j.name)+'">';
+      order.forEach(function(ci){
+        h+='<div class="crow"><span>'+esc(chosen[ci])+'</span><div class="seg" role="group" aria-label="'+esc(chosen[ci])+'">';
+        LV.forEach(function(l,li){ h+='<button data-j="'+ji+'" data-c="'+ci+'" data-v="'+li+'" aria-pressed="'+(j.s[ci]===li)+'">'+l[0]+'</button>'; });
+        h+='</div></div>';
+      });
+      h+='</div>';
+    });
+    var ready=jobs.every(function(j){return j.s.every(function(v){return v!==null;});});
+    h+='<div class="row">'+(jobs.length<3?'<button class="small" id="addjob">＋再加一個職缺</button>':'<span></span>')+
+      '<button class="btn" id="calc"'+(ready?'':' disabled')+'>看結果</button></div>'+
+      (ready?'':'<p class="hint" style="margin:10px 0 0;text-align:right">每一格都選完，就能看結果</p>')+
+      '<button class="back" id="back">← 回到排序</button>';
+    card.innerHTML=h;
+    card.querySelectorAll(".jn").forEach(function(inp){ inp.oninput=function(){ jobs[+inp.dataset.j].name=inp.value; }; });
+    card.querySelectorAll(".seg button").forEach(function(b){
+      b.onclick=function(){ jobs[+b.dataset.j].s[+b.dataset.c]=+b.dataset.v; var y=window.scrollY; stepJobs(); window.scrollTo(0,y); };
+    });
+    var aj=document.getElementById("addjob"); if(aj) aj.onclick=function(){ jobs.push(newJob()); stepJobs(); };
+    document.getElementById("calc").onclick=stepJobResult;
+    document.getElementById("back").onclick=stepResult;
+  }
+
+  function stepJobResult(){
+    var n=order.length, w={}, max=0, first=order[0];
+    order.forEach(function(ci,r){ w[ci]=n-r; max+=(n-r)*2; });
+    var res=jobs.map(function(j,ji){
+      var sc=0, un=0; order.forEach(function(ci){ sc+=w[ci]*LV[j.s[ci]][1]; if(j.s[ci]===2) un++; });
+      return {name:j.name.trim()||("職缺 "+(ji+1)), pct:Math.round(sc/max*100), miss:j.s[first]===3, un:un};
+    }).sort(function(a,b){return b.pct-a.pct;});
+    var h='<div class="step">比較結果</div><h2 class="q">照你的順序算，最符合的是「'+esc(res[0].name)+'」</h2>';
+    res.forEach(function(r,i){
+      h+='<div class="res'+(i===0?' top':'')+'"><h3><span>'+esc(r.name)+'</span><span>'+r.pct+'%</span></h3>'+
+        '<div class="meter"><i style="width:'+r.pct+'%"></i></div>'+
+        (r.un?'<p class="hint" style="margin:8px 0 0">有 '+r.un+' 項還不確定，可以留到面試時問。</p>':'')+
+        (r.miss?'<p class="warn">這份工作沒做到你的第一名「'+esc(chosen[first])+'」，這一點要多看一眼。</p>':'')+'</div>';
+    });
+    h+='<div class="note">分數是幫你整理的參考，不是替你做決定。職缺上沒寫的條件，可以留到面試時問。</div>'+
+      '<button class="back" id="back">← 回去改分數</button>'+
+      cta();
+    card.innerHTML=h;
+    document.getElementById("back").onclick=function(){ stepJobs(); top(); };
+    bindAgain(); top();
+  }
+
+  function cta(){
+    return '<div class="next"><h3>做完了，接下來你想：</h3>'+
+      '<a class="pick main" href="'+LINE+'" target="_blank" rel="noopener"><b>做完了，還是不知道下一步</b><span>加 LINE 預約免費線上諮詢，先聊聊你卡在哪，再決定要不要往下走</span></a>'+
+      '<button class="pick" id="share"><b>傳給也在想換工作的朋友</b><span id="sharemsg">分享這個小工具的連結</span></button>'+
+      '<button class="pick" id="again"><b>重新再做一次</b><span>換幾個條件，或重新比一次</span></button></div>';
+  }
+  function bindAgain(){
+    document.getElementById("again").onclick=function(){ chosen=[]; pairs=[]; answers=[]; order=[]; jobs=[]; wins=[]; stepPick(); top(); };
+    document.getElementById("share").onclick=function(){
+      var u=location.href.split("#")[0], m=document.getElementById("sharemsg");
+      if(navigator.share){ navigator.share({title:"錢多事少離家近，只能挑兩個？",text:"兩兩比一比，排出你換工作條件的第一名",url:u}).catch(function(){}); }
+      else if(navigator.clipboard){ navigator.clipboard.writeText(u).then(function(){ m.textContent="連結已複製，貼給朋友就可以了"; },function(){ m.textContent=u; }); }
+      else { m.textContent=u; }
+    };
+  }
+
+  stepPick();
+})();
+</script>
+</body>
+</html>
